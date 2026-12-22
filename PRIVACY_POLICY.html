@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Agentic Firewall — Privacy Policy</title>
+<style>body{font-family:system-ui,sans-serif;max-width:740px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1e293b}h1{color:#0f172a}</style>
+</head>
+<body>
+<h1>Privacy Policy — Agentic Firewall</h1>
+<p><strong>Effective Date:</strong> December 22, 2026</p>
+<p><strong>Zero Data Collection Commitment:</strong> Agentic Firewall runs 100% locally inside your browser. We do not operate backend servers, we do not collect telemetry or analytics, and we never transmit, store, log, or sell any user prompts, clipboard contents, browsing activity, or personally identifiable information (PII).</p>
+<h2>How Local Tokenization Works</h2>
+<ul>
+<li>All PII detection, secret redaction, invisible Unicode stripping, and prompt-injection scanning happen strictly client-side in browser memory.</li>
+<li>Ephemeral token mappings (e.g., mapping a local email or API key to <code>[REDACTED_SECRET_1]</code> for local response re-hydration) are held exclusively in volatile browser session memory (<code>chrome.storage.session</code>) and are automatically erased when your browser session ends or when you click "Purge Session Vault."</li>
+<li>User toggle preferences and local counter statistics are stored exclusively on your device via <code>chrome.storage.local</code>.</li>
+</ul>
+<h2>Permissions Used</h2>
+<ul>
+<li><strong>storage:</strong> Saves your firewall toggle preferences locally and holds temporary session re-hydration tokens in volatile memory.</li>
+<li><strong>activeTab &amp; scripting:</strong> Triggered only when you explicitly click "Scan Active Tab for Hidden AI Traps" in the extension popup to inspect the current page DOM for hidden prompt injection payloads.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* Agentic Firewall v1.1.0 — Non-Intrusive Shield Pill & Toast */
+#af-shield-pill {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 2147483646;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(13, 18, 30, 0.92);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #ECFEF5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  user-select: none;
+  backdrop-filter: blur(8px);
+  transition: transform 0.15s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+#af-shield-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(16, 185, 129, 0.9);
+}
+
+#af-shield-pill.af-paused {
+  border-color: rgba(100, 116, 139, 0.5);
+  color: #94A3B8;
+}
+
+#af-shield-pill .af-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+}
+
+#af-shield-pill.af-paused .af-dot {
+  box-shadow: none;
+}
+
+#af-shield-pill .af-rehydrate-btn {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  background: rgba(16, 185, 129, 0.18);
+  color: #6EE7B7;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#af-shield-pill .af-rehydrate-btn:hover {
+  background: rgba(16, 185, 129, 0.32);
+}
+
+#af-shield-toast {
+  position: fixed;
+  bottom: 56px;
+  right: 16px;
+  z-index: 2147483647;
+  max-width: 340px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0F172A;
+  border: 1px solid #10B981;
+  color: #F8FAFC;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.4;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#af-shield-toast.af-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

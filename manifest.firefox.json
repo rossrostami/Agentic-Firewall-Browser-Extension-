@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Agentic Firewall: AI PII Vault & Prompt Shield",
+  "short_name": "Agentic Firewall",
+  "version": "1.1.0",
+  "description": "100% local PII redaction, live token re-hydration, and indirect prompt injection protection for ChatGPT, Claude, Gemini & AI chat.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Agentic Firewall v1.1 \u2014 Active Protection",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://www.perplexity.ai/*",
+        "https://copilot.microsoft.com/*",
+        "https://grok.com/*",
+        "https://chat.deepseek.com/*"
+      ],
+      "js": [
+        "src/firewall-core.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "sandbox/test-lab.html",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "agentic-firewall@rossrostami.github.io",
+      "strict_min_version": "121.0"
+    }
+  }
+}

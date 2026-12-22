@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agentic Firewall v1.1</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="../icons/icon32.png" alt="Shield" class="logo" />
+      <div>
+        <h1>Agentic Firewall <span class="ver">v1.1</span></h1>
+        <p class="subtitle">100% Local PII Vault &amp; Prompt Shield</p>
+      </div>
+    </div>
+    <label class="switch" title="Master Protection Toggle">
+      <input type="checkbox" id="toggle-enabled" checked />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-num" id="stat-pii">0</span>
+      <span class="stat-lbl">PII &amp; Secrets Vaulted</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" id="stat-inj">0</span>
+      <span class="stat-lbl">Injections &amp; Beacons</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" id="stat-uni">0</span>
+      <span class="stat-lbl">Hidden Chars Stripped</span>
+    </div>
+  </section>
+
+  <section class="controls">
+    <h2>Active Firewall Layers</h2>
+    <label class="row">
+      <span>API Keys, JWTs &amp; Private Keys</span>
+      <input type="checkbox" id="opt-secrets" checked />
+    </label>
+    <label class="row">
+      <span>SSNs &amp; Credit Cards (Luhn-verified)</span>
+      <input type="checkbox" id="opt-financial" checked />
+    </label>
+    <label class="row">
+      <span>Emails &amp; Phone Numbers</span>
+      <input type="checkbox" id="opt-contact" checked />
+    </label>
+    <label class="row">
+      <span>Strip Zero-Width &amp; Tag Unicode</span>
+      <input type="checkbox" id="opt-unicode" checked />
+    </label>
+    <label class="row">
+      <span>Neutralize Prompt Overrides &amp; Beacons</span>
+      <input type="checkbox" id="opt-injection" checked />
+    </label>
+    <label class="row">
+      <span>Auto Re-hydrate AI Responses Locally</span>
+      <input type="checkbox" id="opt-rehydrate" checked />
+    </label>
+  </section>
+
+  <section class="actions">
+    <button id="btn-scan-page" class="btn-primary">Scan Active Tab for Hidden AI Traps</button>
+    <div id="scan-result" class="scan-result hidden"></div>
+    <div class="btn-row">
+      <button id="btn-open-lab" class="btn-secondary">Interactive Test Lab</button>
+      <button id="btn-purge" class="btn-danger">Purge Session Vault</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Zero servers • Zero telemetry • Manifest V3</span>
+  </footer>
+
+  <script src="../src/firewall-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
